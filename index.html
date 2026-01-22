@@ -1,0 +1,419 @@
+BƯỚC 1: TẠO PROMT 
+Yêu cầu chung
+Hãy tạo 01 trò chơi ôn tập tương tác dạng trắc nghiệm chạy bằng HTML + CSS + JavaScript thuần, có thểchạy online hoặc offline, xuất ra 01 file index.html duy nhất
+(toàn bộ CSS + JS inline).
+Giao diện màn hình như sau: 
+Dòng 1: Có khung bo viền, nổi, 3D chứa dòng chữ : Icon Tin học phù hợp “Trò chơi tương tác theo nội dung học tập”, Chữ kiểu đẹp, in hoa, nổi, 3D rõ ràng, màu neon light
+Dòng 2: Icon Tin học phù hợp “Bài học: Ôn tập Python”. Chữ kiểu đẹp,  in hoa, nổi, 3D rõ ràng, Chữ màu đỏ, nền màu vàng
+Dòng 3: Icon  Tin học phù hợp “Nội dung: Kiểu dữ liệu - lệnh vào ra đơn giản”
+Dòng 4: Gồm nút icon“Đăng nhập”; icon nút “Làm bài”; icon “Đồng hồ đếm ngược thời gian  300 giây”;  icon “Điểm số: ô trống để hiện điểm”. Yêu cầu chức năng của:
++ nút icon“Đăng nhập”: Khi click vào nút này thì hiện lên cửa sổ chứa 2 trường thông tin là 
+“Họ và tên: ô trống để học sinh nhập vào”
+“Lớp: ô trống để học sinh nhập vào”
+Nhập đủ 2 trường thông tin này thì nút làm bài sẽ được kích hoạt.
++icon nút “Làm bài”: Khi click vào nút này thì hiện từng câu hỏi trắc nghiệm. Học sinh phải chọn 1 đáp án trong 4 đáp án bằng cách click vào đáp án đó thì hiện
+nút “tiếp theo” để sang câu tiếp theo, và cứ thế cho đến câu cuối cùng. Khi đến câu cuối cùng, click vào nút nộp bài sẽ hiện số điểm bài làm ở ô Điểm số
+Cấu trúc bài tập mới:
+10 câu Trắc nghiệm (5 điểm): Mỗi câu 0.5 điểm.
+04 câu Đúng/Sai (4 điểm): Mỗi câu 1 điểm.
+02 câu Điền khuyết (1 điểm): Gồm 4 chỗ trống, mỗi chỗ 0.25 điểm. Tổng cộng: 10 điểm.
+Dạng bài Điền khuyết: tạo một giao diện nhập văn bản trực tiếp vào dòng code, giúp học sinh thực hành tư duy viết code Python.
+Cách chia điểm cho mỗi bài như sau: 
+Hệ thống điểm chính xác: * 10 câu MCQ x 0.5 = 5đ.
+4 câu Đúng/Sai x 1.0 = 4đ.
+1 câu Đền khuyết (4 ô trống) x 0.25 = 1đ.
+Tự động xáo trộn: Mỗi lần học sinh vào thi hoặc bấm "Làm lại", thứ tự 10 câu trắc nghiệm và 4 câu đúng sai sẽ được đảo ngẫu nhiên.
+Giao diện Game: Hiệu ứng hiển thị tập trung vào từng câu hỏi để học sinh không bị rối.
+Tự động tính điểm: Khi nhấn "Nộp bài", hệ thống sẽ quét toàn bộ câu trả lời và hiện điểm số cuối cùng tại ô Điểm số.
+Dòng cuối cùng có nút: “Xuất fiel html”; “Làm lại bài”
+Yêu cầu:
++ Nút “Xuất fiel html”: Khi click vào nút này thì xuất ra file index.html về máy tính
++ Nút “Làm lại bài”: Khi click vào nút này thì reset toàn bộ bài và cho phép làm lại từ đầu
+
+BƯỚC 2: LƯU FILE SAU VÀO THƯ MỤC , ĐẶT TÊN FILE LÀ INDEX.HTML TRONG NOTEPAD
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRÒ CHƠI TƯƠNG TÁC TIN HỌC 10</title>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff007f;
+            --3d-shadow: 0 4px 0 #1e293b, 0 8px 15px rgba(0,0,0,0.4);
+            --bg-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Dòng 1: Header 3D Neon */
+        .line-1 {
+            border: 4px solid var(--neon-blue);
+            padding: 15px 40px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.6);
+            box-shadow: inset 0 0 15px var(--neon-blue), 0 0 20px var(--neon-blue), var(--3d-shadow);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .line-1 h1 {
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 2px 2px 5px #000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Dòng 2: Bài học */
+        .line-2 {
+            background-color: #ffff00;
+            color: #ff0000;
+            padding: 10px 50px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 22px;
+            text-transform: uppercase;
+            box-shadow: 5px 5px 0px #b3b300, 0 10px 20px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 0px #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Dòng 3: Nội dung */
+        .line-3 {
+            font-size: 18px;
+            color: #00ff88;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        /* Dòng 4: Control Panel */
+        .control-panel {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .btn-ui {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #222;
+        }
+        .btn-ui:active { transform: translateY(3px); box-shadow: none; }
+        .btn-ui:disabled { background: #475569 !important; cursor: not-allowed; opacity: 0.6; }
+
+        .btn-login { background: #38bdf8; color: white; }
+        .btn-start { background: #4f46e5; color: white; }
+        .timer-box { background: var(--neon-pink); padding: 10px 20px; border-radius: 8px; font-family: monospace; font-size: 18px; box-shadow: 0 4px 0 #9d174d; }
+        .score-box { background: white; color: black; padding: 10px 25px; border-radius: 8px; min-width: 100px; text-align: center; font-weight: bold; font-size: 18px; }
+
+        /* Game Area */
+        #game-area {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            color: #1e293b;
+            padding: 35px;
+            border-radius: 20px;
+            display: none;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .q-text { font-size: 20px; font-weight: bold; margin-bottom: 20px; border-left: 6px solid #4f46e5; padding-left: 15px; }
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: left;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 17px;
+            transition: 0.2s;
+        }
+        .option-btn:hover { background: #f1f5f9; border-color: #4f46e5; }
+        .option-btn.selected { background: #4f46e5; color: white; border-color: #3730a3; }
+
+        /* Fill in the blanks */
+        .fill-code { background: #1e293b; color: #38bdf8; padding: 25px; border-radius: 10px; font-family: 'Courier New', monospace; font-size: 18px; line-height: 2; }
+        .blank-input { border: none; border-bottom: 2px solid var(--neon-pink); background: transparent; color: #f472b6; width: 100px; text-align: center; font-weight: bold; outline: none; }
+
+        /* Modal */
+        #login-modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; color: #1e293b; padding: 40px;
+            border-radius: 20px; box-shadow: 0 0 100px rgba(0,0,0,0.8);
+            z-index: 1000; width: 350px;
+        }
+        #login-modal h2 { margin-top: 0; color: #4f46e5; text-align: center; }
+        #login-modal input { width: 100%; padding: 12px; margin: 15px 0; border: 2px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+
+        /* Footer */
+        .footer-btns { margin-top: 40px; display: flex; gap: 20px; }
+        .btn-export { background: #059669; color: white; }
+        .btn-reset { background: #dc2626; color: white; }
+
+        /* Message Box */
+        #msg-box { color: #e11d48; font-weight: bold; margin-bottom: 10px; text-align: center; min-height: 24px; }
+    </style>
+</head>
+<body>
+
+    <!-- Dòng 1 -->
+    <div class="line-1">
+        <h1>🖥️ Trò chơi tương tác theo nội dung học tập</h1>
+    </div>
+
+    <!-- Dòng 2 -->
+    <div class="line-2">
+        🐍 Bài học: Ôn tập Python
+    </div>
+
+    <!-- Dòng 3 -->
+    <div class="line-3">
+        📁 Nội dung: Kiểu dữ liệu - lệnh vào ra đơn giản
+    </div>
+
+    <!-- Dòng 4 -->
+    <div class="control-panel">
+        <button class="btn-ui btn-login" onclick="showLogin()">👤 Đăng nhập</button>
+        <button class="btn-ui btn-start" id="start-btn" onclick="initGame()" disabled>🚀 Làm bài</button>
+        <div class="timer-box">⏳ <span id="timer-val">300</span> giây</div>
+        <div class="score-box">🏆 Điểm số: <span id="score-display">--</span></div>
+    </div>
+
+    <div id="msg-box"></div>
+
+    <!-- Game Area -->
+    <div id="game-area">
+        <div id="quiz-container"></div>
+        <div style="margin-top: 30px; display: flex; justify-content: flex-end;">
+            <button class="btn-ui btn-start" id="next-btn" onclick="handleNext()" style="display:none;">Tiếp theo ➡️</button>
+            <button class="btn-ui btn-export" id="submit-btn" onclick="submitFinal()" style="display:none;">Nộp bài ✅</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal">
+        <h2>ĐĂNG NHẬP</h2>
+        Họ và tên:
+        <input type="text" id="name-input" placeholder="Nhập họ và tên...">
+        Lớp:
+        <input type="text" id="class-input" placeholder="Nhập lớp...">
+        <button class="btn-ui btn-start" style="width:100%; justify-content:center" onclick="confirmLogin()">BẮT ĐẦU</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-btns">
+        <button class="btn-ui btn-export" onclick="exportFile()">📥 Xuất file html</button>
+        <button class="btn-ui btn-reset" onclick="location.reload()">🔄 Làm lại bài</button>
+    </div>
+
+    <script>
+        // Ngân hàng câu hỏi
+        const mcqPool = [
+            { q: "Hàm nào dùng để xuất dữ liệu ra màn hình?", a: ["input()", "print()", "type()", "int()"], c: 1 },
+            { q: "Kiểu dữ liệu nào dùng cho số nguyên?", a: ["float", "str", "int", "bool"], c: 2 },
+            { q: "Lệnh print(type(10.5)) trả về kết quả gì?", a: ["int", "float", "str", "bool"], c: 1 },
+            { q: "Để nhập dữ liệu từ bàn phím, ta dùng hàm?", a: ["output()", "input()", "read()", "get()"], c: 1 },
+            { q: "Kết quả của print('A' + 'B') là gì?", a: ["AB", "A B", "Lỗi", "AB (không ngoặc)"], c: 0 },
+            { q: "Phép toán chia lấy phần dư trong Python là?", a: ["/", "//", "%", "**"], c: 2 },
+            { q: "Tên biến nào sau đây là HỢP LỆ?", a: ["1_bien", "my_var", "my-var", "if"], c: 1 },
+            { q: "Lệnh float('3.14') trả về giá trị kiểu gì?", a: ["Số nguyên", "Số thực", "Xâu ký tự", "Lỗi"], c: 1 },
+            { q: "Kết quả của print(10 // 3) là?", a: ["3.33", "3", "1", "10"], c: 1 },
+            { q: "Dấu nào dùng để bắt đầu một chú thích (comment)?", a: ["//", "/*", "#", "--"], c: 2 }
+        ];
+
+        const tfPool = [
+            { q: "Lệnh input() luôn trả về giá trị kiểu xâu ký tự (str).", a: ["Đúng", "Sai"], c: 0 },
+            { q: "Python phân biệt chữ hoa và chữ thường khi đặt tên biến.", a: ["Đúng", "Sai"], c: 0 },
+            { q: "Có thể cộng trực tiếp một số nguyên với một xâu ký tự.", a: ["Đúng", "Sai"], c: 1 },
+            { q: "Lệnh print(5 > 3) sẽ in ra chữ 'True'.", a: ["Đúng", "Sai"], c: 0 }
+        ];
+
+        const fillPool = [
+            { q: "Điền từ khóa để nhập số nguyên x:", code: "x = [v1]( [v2](\"Nhập x: \") )", v1: "int", v2: "input" },
+            { q: "Điền lệnh để kiểm tra kiểu dữ liệu của x:", code: "print( [v1]( [v2] ) )", v1: "type", v2: "x" }
+        ];
+
+        let questions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let timer = 300;
+        let timerInterval;
+        let userSelected = null;
+
+        function showLogin() { 
+            document.getElementById('login-modal').style.display = 'block'; 
+            document.getElementById('msg-box').innerText = "";
+        }
+        
+        function confirmLogin() {
+            const name = document.getElementById('name-input').value.trim();
+            const cls = document.getElementById('class-input').value.trim();
+            if(name && cls) {
+                document.getElementById('login-modal').style.display = 'none';
+                document.getElementById('start-btn').disabled = false;
+                document.getElementById('msg-box').style.color = "#10b981";
+                document.getElementById('msg-box').innerText = "Chào " + name + "! Bạn đã sẵn sàng làm bài.";
+            } else {
+                document.getElementById('msg-box').style.color = "#e11d48";
+                document.getElementById('msg-box').innerText = "Vui lòng nhập đầy đủ thông tin!";
+            }
+        }
+
+        // THUẬT TOÁN XÁO TRỘN CÂU HỎI
+        function shuffle(array) { 
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function initGame() {
+            // Xáo trộn ngẫu nhiên từng nhóm câu hỏi rồi gộp lại
+            questions = [...shuffle([...mcqPool]), ...shuffle([...tfPool]), ...fillPool];
+            
+            document.getElementById('game-area').style.display = 'block';
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('msg-box').innerText = "";
+            renderQuestion();
+            timerInterval = setInterval(() => {
+                timer--;
+                document.getElementById('timer-val').innerText = timer;
+                if(timer <= 0) {
+                    clearInterval(timerInterval);
+                    submitFinal();
+                }
+            }, 1000);
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `<div class="q-text">Câu ${currentIdx + 1}: ${q.q}</div>`;
+            userSelected = null;
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('submit-btn').style.display = 'none';
+
+            if(currentIdx < 14) { // MCQ và Đúng/Sai
+                q.a.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => {
+                        document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        userSelected = idx;
+                        if(currentIdx < questions.length - 1) {
+                            document.getElementById('next-btn').style.display = 'block';
+                        } else {
+                            document.getElementById('submit-btn').style.display = 'block';
+                        }
+                    };
+                    container.appendChild(btn);
+                });
+            } else { // Điền khuyết
+                let codeHtml = q.code.replace('[v1]', '<input type="text" id="blank1" class="blank-input">');
+                codeHtml = codeHtml.replace('[v2]', '<input type="text" id="blank2" class="blank-input">');
+                container.innerHTML += `<div class="fill-code"><code>${codeHtml}</code></div>`;
+                if(currentIdx < questions.length - 1) {
+                    document.getElementById('next-btn').style.display = 'block';
+                } else {
+                    document.getElementById('submit-btn').style.display = 'block';
+                }
+            }
+        }
+
+        function handleNext() {
+            calculateStepScore();
+            currentIdx++;
+            renderQuestion();
+        }
+
+        function calculateStepScore() {
+            const q = questions[currentIdx];
+            if(currentIdx < 10) { // MCQ: 0.5 điểm
+                if(userSelected === q.c) score += 0.5;
+            } else if (currentIdx < 14) { // Đúng/Sai: 1 điểm
+                if(userSelected === q.c) score += 1.0;
+            } else { // Điền khuyết: 0.25 điểm mỗi ô
+                const b1 = document.getElementById('blank1').value.trim().toLowerCase();
+                const b2 = document.getElementById('blank2').value.trim().toLowerCase();
+                if(b1 === q.v1) score += 0.25;
+                if(b2 === q.v2) score += 0.25;
+            }
+        }
+
+        function submitFinal() {
+            calculateStepScore();
+            clearInterval(timerInterval);
+            document.getElementById('score-display').innerText = score.toFixed(2);
+            const name = document.getElementById('name-input').value;
+            const cls = document.getElementById('class-input').value;
+            
+            document.getElementById('game-area').innerHTML = `
+                <div style="text-align:center; padding: 20px;">
+                    <h2 style="color:#059669">CHÚC MỪNG BẠN ĐÃ HOÀN THÀNH!</h2>
+                    <p>Học sinh: <b>${name}</b> - Lớp: <b>${cls}</b></p>
+                    <div style="font-size: 60px; font-weight: bold; color: #4f46e5; margin: 20px 0;">${score.toFixed(2)} / 10</div>
+                    <p>Cảm ơn bạn đã tham gia buổi ôn tập Python.</p>
+                </div>
+            `;
+        }
+
+        function exportFile() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: "text/html" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "OnTapPython_Game.html";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
+
+BƯỚC 3: ĐĂNG NHẬP VÀO NETLIFY.COM , ĐẨY THƯ MỤC CHỨA FILE INDEX.HTML ĐÃ TẠO --> LẤY LINK GỬI HS LÀM
